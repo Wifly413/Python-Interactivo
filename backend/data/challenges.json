@@ -1,0 +1,195 @@
+{
+  "challenges": [
+    {
+      "id": "es-par",
+      "title": "¿Es par?",
+      "difficulty": "facil",
+      "description": "Escribe es_par(n) que devuelva True si el entero n es par y False si es impar.",
+      "function": "es_par",
+      "starter": "def es_par(n):\n    # Tu código aquí\n    pass\n",
+      "hint": "El operador % da el resto de la división.",
+      "tests": [
+        {"args": [4], "expected": true},
+        {"args": [7], "expected": false},
+        {"args": [0], "expected": true},
+        {"args": [-3], "expected": false},
+        {"args": [1000000], "expected": true}
+      ]
+    },
+    {
+      "id": "invertir",
+      "title": "Invertir una cadena",
+      "difficulty": "facil",
+      "description": "Escribe invertir(s) que devuelva la cadena s al revés.",
+      "function": "invertir",
+      "starter": "def invertir(s):\n    # Tu código aquí\n    pass\n",
+      "hint": "El slicing admite un paso negativo.",
+      "tests": [
+        {"args": ["hola"], "expected": "aloh"},
+        {"args": ["Python"], "expected": "nohtyP"},
+        {"args": [""], "expected": ""},
+        {"args": ["a"], "expected": "a"}
+      ]
+    },
+    {
+      "id": "maximo",
+      "title": "Máximo sin max()",
+      "difficulty": "facil",
+      "description": "Escribe maximo(numeros) que devuelva el mayor número de una lista no vacía, sin usar max().",
+      "function": "maximo",
+      "starter": "def maximo(numeros):\n    # Tu código aquí\n    pass\n",
+      "hint": "Guarda el mayor visto hasta ahora mientras recorres la lista.",
+      "tests": [
+        {"args": [[3, 7, 2]], "expected": 7},
+        {"args": [[-5, -2, -9]], "expected": -2},
+        {"args": [[42]], "expected": 42},
+        {"args": [[1, 1, 1]], "expected": 1}
+      ]
+    },
+    {
+      "id": "contar-vocales",
+      "title": "Contar vocales",
+      "difficulty": "facil",
+      "description": "Escribe contar_vocales(texto) que devuelva cuántas vocales (a, e, i, o, u, sin tildes) tiene el texto, sin distinguir mayúsculas.",
+      "function": "contar_vocales",
+      "starter": "def contar_vocales(texto):\n    # Tu código aquí\n    pass\n",
+      "hint": "Pasa el texto a minúsculas y comprueba cada letra con in.",
+      "tests": [
+        {"args": ["hola"], "expected": 2},
+        {"args": ["PYTHON"], "expected": 1},
+        {"args": ["Murcielago"], "expected": 5},
+        {"args": ["xyz"], "expected": 0},
+        {"args": [""], "expected": 0}
+      ]
+    },
+    {
+      "id": "palindromo",
+      "title": "Palíndromo",
+      "difficulty": "medio",
+      "description": "Escribe es_palindromo(frase) que devuelva True si la frase se lee igual al derecho y al revés, ignorando mayúsculas y espacios.",
+      "function": "es_palindromo",
+      "starter": "def es_palindromo(frase):\n    # Tu código aquí\n    pass\n",
+      "hint": "Limpia la frase primero: minúsculas y sin espacios. Luego compárala con su inversa.",
+      "tests": [
+        {"args": ["Anita lava la tina"], "expected": true},
+        {"args": ["reconocer"], "expected": true},
+        {"args": ["Python"], "expected": false},
+        {"args": [""], "expected": true},
+        {"args": ["Ab ba"], "expected": true}
+      ]
+    },
+    {
+      "id": "fizzbuzz",
+      "title": "FizzBuzz",
+      "difficulty": "medio",
+      "description": "Escribe fizzbuzz(n) que devuelva una lista de cadenas del 1 al n: 'Fizz' para múltiplos de 3, 'Buzz' para múltiplos de 5, 'FizzBuzz' para múltiplos de ambos y el número como texto en el resto.",
+      "function": "fizzbuzz",
+      "starter": "def fizzbuzz(n):\n    # Tu código aquí\n    pass\n",
+      "hint": "Comprueba primero el caso de múltiplo de 15.",
+      "tests": [
+        {"args": [5], "expected": ["1", "2", "Fizz", "4", "Buzz"]},
+        {"args": [15], "expected": ["1", "2", "Fizz", "4", "Buzz", "Fizz", "7", "8", "Fizz", "Buzz", "11", "Fizz", "13", "14", "FizzBuzz"]},
+        {"args": [1], "expected": ["1"]},
+        {"args": [0], "expected": []}
+      ]
+    },
+    {
+      "id": "frecuencias",
+      "title": "Frecuencia de palabras",
+      "difficulty": "medio",
+      "description": "Escribe frecuencias(texto) que devuelva un diccionario {palabra: veces} contando las palabras del texto en minúsculas. Las palabras están separadas por espacios.",
+      "function": "frecuencias",
+      "starter": "def frecuencias(texto):\n    # Tu código aquí\n    pass\n",
+      "hint": "split() separa por espacios; dict.get(clave, 0) o collections.Counter ayudan a contar.",
+      "tests": [
+        {"args": ["hola mundo hola"], "expected": {"hola": 2, "mundo": 1}},
+        {"args": ["Python python PYTHON"], "expected": {"python": 3}},
+        {"args": [""], "expected": {}},
+        {"args": ["a b c a"], "expected": {"a": 2, "b": 1, "c": 1}}
+      ]
+    },
+    {
+      "id": "segundo-mayor",
+      "title": "Segundo mayor",
+      "difficulty": "medio",
+      "description": "Escribe segundo_mayor(numeros) que devuelva el segundo valor distinto más grande de la lista, o None si no existe.",
+      "function": "segundo_mayor",
+      "starter": "def segundo_mayor(numeros):\n    # Tu código aquí\n    pass\n",
+      "hint": "Un set elimina repetidos; después puedes ordenar.",
+      "tests": [
+        {"args": [[3, 1, 4, 1, 5]], "expected": 4},
+        {"args": [[7, 7, 7]], "expected": null},
+        {"args": [[10, 9]], "expected": 9},
+        {"args": [[]], "expected": null},
+        {"args": [[-1, -3, -2]], "expected": -2}
+      ]
+    },
+    {
+      "id": "es-primo",
+      "title": "¿Es primo?",
+      "difficulty": "dificil",
+      "description": "Escribe es_primo(n) que devuelva True si n es un número primo. Debe ser rápido también para números grandes (comprueba divisores solo hasta la raíz cuadrada).",
+      "function": "es_primo",
+      "starter": "def es_primo(n):\n    # Tu código aquí\n    pass\n",
+      "hint": "Los números menores que 2 no son primos. Basta probar divisores d mientras d * d <= n.",
+      "tests": [
+        {"args": [2], "expected": true},
+        {"args": [1], "expected": false},
+        {"args": [0], "expected": false},
+        {"args": [17], "expected": true},
+        {"args": [21], "expected": false},
+        {"args": [1000003], "expected": true},
+        {"args": [999999999989], "expected": true}
+      ]
+    },
+    {
+      "id": "aplanar",
+      "title": "Aplanar listas anidadas",
+      "difficulty": "dificil",
+      "description": "Escribe aplanar(lista) que devuelva una lista plana con todos los elementos, por muy anidadas que estén las sublistas.",
+      "function": "aplanar",
+      "starter": "def aplanar(lista):\n    # Tu código aquí\n    pass\n",
+      "hint": "La recursión encaja bien: si un elemento es una lista, aplánalo también.",
+      "tests": [
+        {"args": [[1, [2, 3], [4, [5]]]], "expected": [1, 2, 3, 4, 5]},
+        {"args": [[]], "expected": []},
+        {"args": [[[[[1]]]]], "expected": [1]},
+        {"args": [[1, 2, 3]], "expected": [1, 2, 3]},
+        {"args": [[[], [1, []], 2]], "expected": [1, 2]}
+      ]
+    },
+    {
+      "id": "parentesis",
+      "title": "Paréntesis balanceados",
+      "difficulty": "dificil",
+      "description": "Escribe balanceado(s) que devuelva True si los paréntesis (), corchetes [] y llaves {} de s están bien abiertos y cerrados en orden. Ignora cualquier otro carácter.",
+      "function": "balanceado",
+      "starter": "def balanceado(s):\n    # Tu código aquí\n    pass\n",
+      "hint": "Usa una lista como pila: apila al abrir y, al cerrar, comprueba que coincida con el último abierto.",
+      "tests": [
+        {"args": ["([]{})"], "expected": true},
+        {"args": ["([)]"], "expected": false},
+        {"args": [""], "expected": true},
+        {"args": ["((("], "expected": false},
+        {"args": ["f(x[0]) + {a: b}"], "expected": true},
+        {"args": ["}"], "expected": false}
+      ]
+    },
+    {
+      "id": "fibonacci",
+      "title": "Fibonacci rápido",
+      "difficulty": "dificil",
+      "description": "Escribe fibonacci(n) que devuelva el n-ésimo número de Fibonacci (fibonacci(0) = 0, fibonacci(1) = 1). Debe resolver n = 90 al instante.",
+      "function": "fibonacci",
+      "starter": "def fibonacci(n):\n    # Tu código aquí\n    pass\n",
+      "hint": "La recursión ingenua es exponencial. Un bucle con dos variables basta.",
+      "tests": [
+        {"args": [0], "expected": 0},
+        {"args": [1], "expected": 1},
+        {"args": [10], "expected": 55},
+        {"args": [30], "expected": 832040},
+        {"args": [90], "expected": 2880067194370816120}
+      ]
+    }
+  ]
+}

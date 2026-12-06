@@ -1,0 +1,696 @@
+{
+  "categories": [
+    {"id": "basicos", "name": "Fundamentos", "icon": "🧱", "description": "Tipos, operadores y referencias"},
+    {"id": "strings", "name": "Cadenas", "icon": "🔤", "description": "Slicing, métodos y f-strings"},
+    {"id": "colecciones", "name": "Colecciones", "icon": "📦", "description": "Listas, tuplas, diccionarios y sets"},
+    {"id": "funciones", "name": "Funciones", "icon": "⚙️", "description": "Argumentos, ámbitos y closures"},
+    {"id": "poo", "name": "Orientación a objetos", "icon": "🏛️", "description": "Clases, herencia y métodos especiales"},
+    {"id": "excepciones", "name": "Excepciones", "icon": "🚨", "description": "try/except, finally y with"},
+    {"id": "iteradores", "name": "Iteración", "icon": "🔁", "description": "Comprensiones, iteradores y generadores"},
+    {"id": "stdlib", "name": "Biblioteca estándar", "icon": "📚", "description": "collections, itertools, pathlib y más"},
+    {"id": "avanzado", "name": "Avanzado", "icon": "🚀", "description": "Decoradores, match, desempaquetado"}
+  ],
+  "questions": [
+    {
+      "category": "basicos", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "print(7 // 2)",
+      "options": ["3", "3.5", "4", "3.0"],
+      "correct": 0,
+      "explanation": "// es la división entera (redondea hacia abajo). Con dos int el resultado es int: 3."
+    },
+    {
+      "category": "basicos", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "print(type(3 / 2))",
+      "options": ["<class 'float'>", "<class 'int'>", "<class 'decimal'>", "1"],
+      "correct": 0,
+      "explanation": "En Python 3, / siempre devuelve un float, aunque ambos operandos sean enteros: 3 / 2 == 1.5."
+    },
+    {
+      "category": "basicos", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "print(type([]) == list)",
+      "options": ["True", "False", "Error", "None"],
+      "correct": 0,
+      "explanation": "type([]) devuelve la clase list, así que la comparación es True. Para comprobar tipos suele preferirse isinstance()."
+    },
+    {
+      "category": "basicos", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "print(bool([]))",
+      "options": ["True", "False", "Error", "None"],
+      "correct": 1,
+      "explanation": "Las colecciones vacías ([], {}, '', set()) son 'falsy': se evalúan como False en un contexto booleano."
+    },
+    {
+      "category": "basicos", "difficulty": "facil",
+      "question": "¿Qué hace el operador ** en Python?",
+      "options": ["Multiplicación", "Potencia", "División entera", "Módulo"],
+      "correct": 1,
+      "explanation": "** eleva a una potencia: 2 ** 3 == 8. En llamadas a funciones, **dict también desempaqueta argumentos con nombre."
+    },
+    {
+      "category": "basicos", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "print(-7 // 2)",
+      "options": ["-3", "-4", "-3.5", "3"],
+      "correct": 1,
+      "explanation": "// redondea hacia menos infinito, no hacia cero. -3.5 redondeado hacia abajo es -4."
+    },
+    {
+      "category": "basicos", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "print(0.1 + 0.2 == 0.3)",
+      "options": ["True", "False", "Error", "0.3"],
+      "correct": 1,
+      "explanation": "Los float se guardan en binario y 0.1 + 0.2 da 0.30000000000000004. Para comparar decimales usa math.isclose() o el módulo decimal."
+    },
+    {
+      "category": "basicos", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+      "options": ["[1, 2, 3]", "[1, 2, 3, 4]", "[4, 1, 2, 3]", "Error"],
+      "correct": 1,
+      "explanation": "b = a no copia la lista: ambas variables apuntan al mismo objeto. Para copiar usa a.copy() o a[:]."
+    },
+    {
+      "category": "basicos", "difficulty": "medio",
+      "question": "¿Qué diferencia hay entre == e is?",
+      "options": [
+        "== compara valores; is comprueba si son el mismo objeto",
+        "Son equivalentes",
+        "is compara valores; == comprueba si son el mismo objeto",
+        "is solo funciona con números"
+      ],
+      "correct": 0,
+      "explanation": "[1] == [1] es True (mismo valor), pero [1] is [1] es False (son dos objetos distintos). Usa is sobre todo para comparar con None."
+    },
+    {
+      "category": "basicos", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "print(True + True)",
+      "options": ["2", "True", "TrueTrue", "Error"],
+      "correct": 0,
+      "explanation": "bool es una subclase de int: True vale 1 y False vale 0, así que True + True == 2."
+    },
+    {
+      "category": "basicos", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "print(2 ** 3 ** 2)",
+      "options": ["64", "512", "Error", "81"],
+      "correct": 1,
+      "explanation": "** es asociativo por la derecha: se calcula 3 ** 2 = 9 primero y luego 2 ** 9 = 512."
+    },
+
+    {
+      "category": "strings", "difficulty": "facil",
+      "question": "¿Qué hace el método .strip()?",
+      "options": [
+        "Elimina todos los espacios de la cadena",
+        "Elimina los espacios del principio y del final",
+        "Divide la cadena en una lista",
+        "Convierte la cadena a minúsculas"
+      ],
+      "correct": 1,
+      "explanation": ".strip() quita espacios en blanco (o los caracteres que indiques) solo en los extremos. lstrip() y rstrip() hacen lo mismo por un solo lado."
+    },
+    {
+      "category": "strings", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "print(3 * 'ab' + '2')",
+      "options": ["ababab2", "ab6", "Error", "3ab2"],
+      "correct": 0,
+      "explanation": "Multiplicar una cadena por un entero la repite: 3 * 'ab' == 'ababab'. Luego se concatena '2'."
+    },
+    {
+      "category": "strings", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "s = \"Python\"\nprint(s[-1])",
+      "options": ["P", "n", "o", "Error"],
+      "correct": 1,
+      "explanation": "Los índices negativos cuentan desde el final: s[-1] es el último carácter."
+    },
+    {
+      "category": "strings", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "print(\"Python\"[1:4])",
+      "options": ["Pyt", "yth", "ytho", "ython"],
+      "correct": 1,
+      "explanation": "El slicing [inicio:fin] incluye el inicio y excluye el fin: posiciones 1, 2 y 3 → 'yth'."
+    },
+    {
+      "category": "strings", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "print(\"hola mundo\".title())",
+      "options": ["Hola mundo", "Hola Mundo", "HOLA MUNDO", "hola Mundo"],
+      "correct": 1,
+      "explanation": ".title() pone en mayúscula la primera letra de cada palabra. .capitalize() solo la de la primera."
+    },
+    {
+      "category": "strings", "difficulty": "medio",
+      "question": "¿Qué ocurre al ejecutar este código?",
+      "code": "s = \"abc\"\ns[0] = \"z\"",
+      "options": ["s pasa a ser 'zbc'", "TypeError", "s pasa a ser 'zabc'", "No pasa nada"],
+      "correct": 1,
+      "explanation": "Las cadenas son inmutables: no se pueden modificar por índice. Hay que crear una nueva, por ejemplo 'z' + s[1:]."
+    },
+    {
+      "category": "strings", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "print(\"a,b,,c\".split(\",\"))",
+      "options": ["['a', 'b', 'c']", "['a', 'b', '', 'c']", "['a,b,,c']", "['a', 'b', ',', 'c']"],
+      "correct": 1,
+      "explanation": "split con separador explícito no descarta los campos vacíos: entre las dos comas queda ''. Sin argumentos, split() sí ignora los vacíos."
+    },
+    {
+      "category": "strings", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "nombre = \"Ana\"\nedad = 7\nprint(f\"{nombre!r} tiene {edad:03d} años\")",
+      "options": ["Ana tiene 7 años", "'Ana' tiene 007 años", "Ana tiene 007 años", "'Ana' tiene 7.00 años"],
+      "correct": 1,
+      "explanation": "!r usa repr() (añade las comillas) y :03d rellena el entero con ceros hasta 3 dígitos."
+    },
+    {
+      "category": "strings", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "print(\"-\".join([\"a\", \"b\", \"c\"])[::-1])",
+      "options": ["a-b-c", "c-b-a", "cba", "Error"],
+      "correct": 1,
+      "explanation": "join produce 'a-b-c' y [::-1] invierte la cadena completa: 'c-b-a'."
+    },
+
+    {
+      "category": "colecciones", "difficulty": "facil",
+      "question": "¿Qué estructura de datos NO permite elementos duplicados?",
+      "options": ["list", "tuple", "set", "Las tres los permiten"],
+      "correct": 2,
+      "explanation": "Un set guarda solo valores únicos: set([1, 1, 2]) == {1, 2}."
+    },
+    {
+      "category": "colecciones", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "d = {\"a\": 1}\nprint(d.get(\"b\", 0))",
+      "options": ["None", "0", "KeyError", "1"],
+      "correct": 1,
+      "explanation": ".get(clave, por_defecto) devuelve el valor por defecto si la clave no existe, sin lanzar KeyError."
+    },
+    {
+      "category": "colecciones", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "l = [1, 2, 3, 4, 5]\nprint(l[::2])",
+      "options": ["[1, 3, 5]", "[2, 4]", "[1, 2]", "[5, 3, 1]"],
+      "correct": 0,
+      "explanation": "El tercer valor del slicing es el paso: [::2] toma un elemento de cada dos desde el principio."
+    },
+    {
+      "category": "colecciones", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "t = (1)\nprint(type(t))",
+      "options": ["<class 'tuple'>", "<class 'int'>", "<class 'list'>", "Error"],
+      "correct": 1,
+      "explanation": "Los paréntesis solos no crean una tupla: (1) es simplemente 1. La tupla de un elemento necesita coma: (1,)."
+    },
+    {
+      "category": "colecciones", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "l = [3, 1, 2]\nprint(l.sort())",
+      "options": ["[1, 2, 3]", "None", "[3, 1, 2]", "Error"],
+      "correct": 1,
+      "explanation": ".sort() ordena la lista en su sitio y devuelve None. Si quieres una lista nueva ordenada usa sorted(l)."
+    },
+    {
+      "category": "colecciones", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "print({1, 2, 3} & {2, 3, 4})",
+      "options": ["{1, 2, 3, 4}", "{2, 3}", "{1, 4}", "Error"],
+      "correct": 1,
+      "explanation": "& es la intersección de conjuntos: los elementos que están en ambos. | es la unión y ^ la diferencia simétrica."
+    },
+    {
+      "category": "colecciones", "difficulty": "medio",
+      "question": "¿Cuál de estos valores puede usarse como clave de un diccionario?",
+      "options": ["[1, 2]", "{1, 2}", "(1, 2)", "{'a': 1}"],
+      "correct": 2,
+      "explanation": "Las claves deben ser hashables (inmutables). Una tupla de inmutables sirve; listas, sets y dicts no."
+    },
+    {
+      "category": "colecciones", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "matriz = [[0] * 2] * 2\nmatriz[0][0] = 1\nprint(matriz)",
+      "options": ["[[1, 0], [0, 0]]", "[[1, 0], [1, 0]]", "[[1, 1], [0, 0]]", "Error"],
+      "correct": 1,
+      "explanation": "[[0] * 2] * 2 repite la referencia a la misma lista interior. Usa [[0] * 2 for _ in range(2)] para filas independientes."
+    },
+    {
+      "category": "colecciones", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "d = {1: \"a\", True: \"b\", 1.0: \"c\"}\nprint(d)",
+      "options": ["{1: 'a', True: 'b', 1.0: 'c'}", "{1: 'c'}", "{True: 'c'}", "{1.0: 'c'}"],
+      "correct": 1,
+      "explanation": "1, True y 1.0 son iguales y tienen el mismo hash, así que son la misma clave. Se conserva la primera clave (1) y el último valor ('c')."
+    },
+
+    {
+      "category": "funciones", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "def f(x, y=2):\n    return x * y\n\nprint(f(3))",
+      "options": ["3", "6", "5", "Error"],
+      "correct": 1,
+      "explanation": "y tiene valor por defecto 2, así que f(3) devuelve 3 * 2."
+    },
+    {
+      "category": "funciones", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "def f():\n    pass\n\nprint(f())",
+      "options": ["pass", "None", "''", "Error"],
+      "correct": 1,
+      "explanation": "Una función sin return explícito devuelve None."
+    },
+    {
+      "category": "funciones", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "cuadrado = lambda x: x ** 2\nprint(list(map(cuadrado, [1, 2, 3])))",
+      "options": ["[1, 4, 9]", "[2, 4, 6]", "<map object>", "[1, 2, 3]"],
+      "correct": 0,
+      "explanation": "map aplica la función a cada elemento y list() consume el resultado: [1, 4, 9]."
+    },
+    {
+      "category": "funciones", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "def f(*args, **kwargs):\n    print(args, kwargs)\n\nf(1, 2, a=3)",
+      "options": ["[1, 2] {'a': 3}", "(1, 2) {'a': 3}", "(1, 2, 3) {}", "Error"],
+      "correct": 1,
+      "explanation": "*args recoge los posicionales en una tupla y **kwargs los nombrados en un diccionario."
+    },
+    {
+      "category": "funciones", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "def contador():\n    n = 0\n    def inc():\n        nonlocal n\n        n += 1\n        return n\n    return inc\n\nc = contador()\nc()\nprint(c())",
+      "options": ["1", "2", "0", "Error"],
+      "correct": 1,
+      "explanation": "inc es un closure que conserva n entre llamadas; nonlocal permite modificarla. La segunda llamada devuelve 2."
+    },
+    {
+      "category": "funciones", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "def agregar(x, lista=[]):\n    lista.append(x)\n    return lista\n\nagregar(1)\nprint(agregar(2))",
+      "options": ["[2]", "[1, 2]", "[]", "Error"],
+      "correct": 1,
+      "explanation": "Los valores por defecto se evalúan una sola vez, al definir la función: la misma lista se reutiliza en cada llamada. Usa lista=None y créala dentro."
+    },
+    {
+      "category": "funciones", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "fs = [lambda: i for i in range(3)]\nprint([f() for f in fs])",
+      "options": ["[0, 1, 2]", "[2, 2, 2]", "[0, 0, 0]", "Error"],
+      "correct": 1,
+      "explanation": "Las lambdas buscan i cuando se ejecutan, no cuando se crean, y para entonces vale 2. Se arregla con lambda i=i: i."
+    },
+    {
+      "category": "funciones", "difficulty": "dificil",
+      "question": "¿Qué ocurre al ejecutar este código?",
+      "code": "x = 10\n\ndef f():\n    print(x)\n    x = 5\n\nf()",
+      "options": ["Imprime 10", "Imprime 5", "UnboundLocalError", "NameError"],
+      "correct": 2,
+      "explanation": "Como x se asigna dentro de f, es local en toda la función. El print intenta leerla antes de asignarla: UnboundLocalError."
+    },
+
+    {
+      "category": "poo", "difficulty": "facil",
+      "question": "En un método, ¿qué representa self?",
+      "options": ["La clase", "La instancia sobre la que se llama el método", "El módulo actual", "Una palabra reservada obligatoria"],
+      "correct": 1,
+      "explanation": "self es la instancia. obj.metodo() equivale a Clase.metodo(obj). El nombre self es una convención, no una palabra reservada."
+    },
+    {
+      "category": "poo", "difficulty": "facil",
+      "question": "¿Qué método se ejecuta para inicializar un objeto recién creado?",
+      "options": ["__new__", "__init__", "__create__", "__start__"],
+      "correct": 1,
+      "explanation": "__init__ inicializa la instancia. __new__ es el que la crea, pero rara vez hace falta sobrescribirlo."
+    },
+    {
+      "category": "poo", "difficulty": "medio",
+      "question": "¿Qué método especial usa print(obj) para mostrar un objeto?",
+      "options": ["__repr__", "__str__", "__print__", "__show__"],
+      "correct": 1,
+      "explanation": "print llama a str(obj), que usa __str__. Si no está definido, se recurre a __repr__."
+    },
+    {
+      "category": "poo", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "class A:\n    def hola(self):\n        return \"A\"\n\nclass B(A):\n    def hola(self):\n        return \"B\" + super().hola()\n\nprint(B().hola())",
+      "options": ["B", "A", "BA", "AB"],
+      "correct": 2,
+      "explanation": "B sobrescribe hola y con super() llama también a la versión de A: 'B' + 'A'."
+    },
+    {
+      "category": "poo", "difficulty": "medio",
+      "question": "¿Qué diferencia a @classmethod de @staticmethod?",
+      "options": [
+        "@classmethod recibe la clase como primer argumento (cls); @staticmethod no recibe nada implícito",
+        "@staticmethod recibe la instancia; @classmethod no",
+        "Son equivalentes",
+        "@classmethod solo puede llamarse desde una instancia"
+      ],
+      "correct": 0,
+      "explanation": "Los classmethod reciben cls y se usan mucho como constructores alternativos. Los staticmethod son funciones normales agrupadas en la clase."
+    },
+    {
+      "category": "poo", "difficulty": "medio",
+      "question": "¿Para qué sirve el decorador @property?",
+      "options": [
+        "Para que un método se use como un atributo, sin paréntesis",
+        "Para hacer un atributo privado",
+        "Para que un método sea estático",
+        "Para copiar un atributo"
+      ],
+      "correct": 0,
+      "explanation": "Con @property, obj.area ejecuta el método area(). Permite calcular valores o validar asignaciones (con .setter) manteniendo la sintaxis de atributo."
+    },
+    {
+      "category": "poo", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "class A:\n    x = []\n\na, b = A(), A()\na.x.append(1)\nprint(b.x)",
+      "options": ["[]", "[1]", "Error", "None"],
+      "correct": 1,
+      "explanation": "x es un atributo de clase, compartido por todas las instancias. Si cada instancia necesita su lista, créala en __init__ con self.x = []."
+    },
+    {
+      "category": "poo", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "class A: pass\nclass B(A): pass\nclass C(A): pass\nclass D(B, C): pass\n\nprint([k.__name__ for k in D.__mro__])",
+      "options": [
+        "['D', 'B', 'A', 'C', 'object']",
+        "['D', 'B', 'C', 'A', 'object']",
+        "['D', 'C', 'B', 'A', 'object']",
+        "['D', 'A', 'B', 'C', 'object']"
+      ],
+      "correct": 1,
+      "explanation": "El MRO (linealización C3) recorre B y C antes que su base común A. Así cada clase aparece después de todas sus subclases."
+    },
+    {
+      "category": "poo", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "class P:\n    def __init__(self):\n        self.__secreto = 1\n\np = P()\nprint(hasattr(p, \"__secreto\"), hasattr(p, \"_P__secreto\"))",
+      "options": ["True True", "False True", "True False", "False False"],
+      "correct": 1,
+      "explanation": "Los atributos con doble guion bajo inicial se renombran (name mangling) a _Clase__nombre. No es privacidad real, solo evita colisiones en subclases."
+    },
+
+    {
+      "category": "excepciones", "difficulty": "facil",
+      "question": "¿Qué excepción lanza int(\"abc\")?",
+      "options": ["TypeError", "ValueError", "SyntaxError", "NameError"],
+      "correct": 1,
+      "explanation": "El tipo (str) es aceptable para int(), pero el valor no representa un número: ValueError."
+    },
+    {
+      "category": "excepciones", "difficulty": "facil",
+      "question": "¿Qué bloque se ejecuta siempre, haya o no excepción?",
+      "options": ["except", "else", "finally", "catch"],
+      "correct": 2,
+      "explanation": "finally se ejecuta siempre, ideal para liberar recursos. else solo corre si no hubo excepción, y catch no existe en Python."
+    },
+    {
+      "category": "excepciones", "difficulty": "facil",
+      "question": "¿Qué excepción lanza este código?",
+      "code": "d = {}\nd[\"x\"]",
+      "options": ["IndexError", "KeyError", "ValueError", "None, devuelve None"],
+      "correct": 1,
+      "explanation": "Acceder con [] a una clave que no existe lanza KeyError. Usa d.get('x') o 'x' in d para evitarlo."
+    },
+    {
+      "category": "excepciones", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "try:\n    x = 1 / 0\nexcept ZeroDivisionError:\n    print(\"A\")\nelse:\n    print(\"B\")\nfinally:\n    print(\"C\")",
+      "options": ["A", "A y luego C", "A, B y C", "B y luego C"],
+      "correct": 1,
+      "explanation": "Hay excepción, así que corre except (A) y no else. finally corre siempre (C)."
+    },
+    {
+      "category": "excepciones", "difficulty": "medio",
+      "question": "¿Cuál es la ventaja principal de with open(...) as f?",
+      "options": [
+        "Lee el archivo más rápido",
+        "Cierra el archivo automáticamente, incluso si hay un error",
+        "Abre el archivo en modo binario",
+        "Evita que otros procesos lo lean"
+      ],
+      "correct": 1,
+      "explanation": "with usa un gestor de contexto: al salir del bloque llama a f.close() pase lo que pase."
+    },
+    {
+      "category": "excepciones", "difficulty": "medio",
+      "question": "¿De qué clase debería heredar una excepción propia?",
+      "options": ["BaseException", "Exception", "Error", "object"],
+      "correct": 1,
+      "explanation": "BaseException incluye cosas como KeyboardInterrupt y SystemExit, que no conviene capturar con un except Exception genérico."
+    },
+    {
+      "category": "excepciones", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "try:\n    raise ValueError(\"x\")\nexcept (TypeError, ValueError) as e:\n    print(type(e).__name__)",
+      "options": ["TypeError", "ValueError", "x", "Exception"],
+      "correct": 1,
+      "explanation": "Un except con una tupla captura cualquiera de esos tipos; e es la excepción concreta, un ValueError."
+    },
+    {
+      "category": "excepciones", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "def f():\n    try:\n        return 1\n    finally:\n        return 2\n\nprint(f())",
+      "options": ["1", "2", "1 y luego 2", "Error"],
+      "correct": 1,
+      "explanation": "El return de finally reemplaza al del try. Es tan confuso que desde Python 3.14 genera un SyntaxWarning (PEP 765)."
+    },
+
+    {
+      "category": "iteradores", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "print([x * 2 for x in range(3)])",
+      "options": ["[0, 2, 4]", "[2, 4, 6]", "[0, 1, 2]", "[0, 2, 4, 6]"],
+      "correct": 0,
+      "explanation": "range(3) da 0, 1 y 2; la comprensión duplica cada uno."
+    },
+    {
+      "category": "iteradores", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "print([x for x in range(10) if x % 3 == 0])",
+      "options": ["[3, 6, 9]", "[0, 3, 6, 9]", "[0, 3, 6]", "[1, 4, 7]"],
+      "correct": 1,
+      "explanation": "El if filtra los múltiplos de 3, y 0 también lo es."
+    },
+    {
+      "category": "iteradores", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "print(list(range(3, 0, -1)))",
+      "options": ["[3, 2, 1]", "[0, 1, 2, 3]", "[3, 2, 1, 0]", "Error"],
+      "correct": 0,
+      "explanation": "range(inicio, fin, paso) incluye el inicio y excluye el fin: 3, 2, 1."
+    },
+    {
+      "category": "iteradores", "difficulty": "medio",
+      "question": "¿Qué palabra clave convierte una función en generadora?",
+      "options": ["return", "yield", "generate", "next"],
+      "correct": 1,
+      "explanation": "Con yield, la función devuelve un generador que produce valores de uno en uno, pausando su ejecución entre ellos."
+    },
+    {
+      "category": "iteradores", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "print({k: v for k, v in zip(\"ab\", [1, 2])})",
+      "options": ["{'a': 1, 'b': 2}", "[('a', 1), ('b', 2)]", "{'ab': [1, 2]}", "Error"],
+      "correct": 0,
+      "explanation": "zip empareja 'a' con 1 y 'b' con 2, y la comprensión de diccionario los convierte en pares clave-valor."
+    },
+    {
+      "category": "iteradores", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "print(list(enumerate(\"ab\", start=1)))",
+      "options": ["[(0, 'a'), (1, 'b')]", "[(1, 'a'), (2, 'b')]", "['a', 'b']", "[1, 2]"],
+      "correct": 1,
+      "explanation": "enumerate produce tuplas (índice, valor); start cambia el primer índice."
+    },
+    {
+      "category": "iteradores", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "print(list(zip([1, 2, 3], \"ab\")))",
+      "options": ["[(1, 'a'), (2, 'b'), (3, None)]", "[(1, 'a'), (2, 'b')]", "Error", "[1, 'a', 2, 'b']"],
+      "correct": 1,
+      "explanation": "zip se detiene en el iterable más corto. Para rellenar los huecos está itertools.zip_longest."
+    },
+    {
+      "category": "iteradores", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "g = (x for x in range(3))\nprint(sum(g), sum(g))",
+      "options": ["3 3", "3 0", "0 3", "Error"],
+      "correct": 1,
+      "explanation": "Un generador solo se puede recorrer una vez. La segunda suma recibe un generador ya agotado: 0."
+    },
+    {
+      "category": "iteradores", "difficulty": "dificil",
+      "question": "¿Qué ocurre al ejecutar este código?",
+      "code": "def gen():\n    yield 1\n    return 2\n\ng = gen()\nprint(next(g))\nprint(next(g))",
+      "options": ["Imprime 1 y 2", "Imprime 1 y luego lanza StopIteration", "Imprime 1 y None", "Error de sintaxis"],
+      "correct": 1,
+      "explanation": "El return de un generador lo termina: el segundo next lanza StopIteration y el 2 queda en su atributo value."
+    },
+
+    {
+      "category": "stdlib", "difficulty": "facil",
+      "question": "¿Qué imprime este código?",
+      "code": "import math\nprint(math.sqrt(16))",
+      "options": ["4", "4.0", "16", "Error"],
+      "correct": 1,
+      "explanation": "math.sqrt siempre devuelve float. Para raíces enteras exactas existe math.isqrt(16) == 4."
+    },
+    {
+      "category": "stdlib", "difficulty": "facil",
+      "question": "¿Qué módulo de la biblioteca estándar genera números aleatorios?",
+      "options": ["math", "random", "rand", "numbers"],
+      "correct": 1,
+      "explanation": "random ofrece randint, choice, shuffle, etc. Para usos criptográficos utiliza secrets."
+    },
+    {
+      "category": "stdlib", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "from collections import Counter\nprint(Counter(\"banana\").most_common(1))",
+      "options": ["[('a', 3)]", "[('b', 1)]", "{'a': 3}", "('n', 2)"],
+      "correct": 0,
+      "explanation": "Counter cuenta apariciones y most_common(n) devuelve una lista con los n pares (elemento, cuenta) más frecuentes."
+    },
+    {
+      "category": "stdlib", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "from collections import defaultdict\nd = defaultdict(list)\nd[\"x\"].append(1)\nprint(dict(d))",
+      "options": ["{'x': [1]}", "KeyError", "{'x': 1}", "{}"],
+      "correct": 0,
+      "explanation": "defaultdict crea el valor por defecto (aquí una lista vacía) la primera vez que se accede a una clave que no existe."
+    },
+    {
+      "category": "stdlib", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "from pathlib import Path\nprint(Path(\"docs/informe.txt\").suffix)",
+      "options": ["txt", ".txt", "informe", "informe.txt"],
+      "correct": 1,
+      "explanation": ".suffix incluye el punto. .stem sería 'informe' y .name 'informe.txt'."
+    },
+    {
+      "category": "stdlib", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "import json\nprint(json.dumps({\"a\": True, \"b\": None}))",
+      "options": ["{'a': True, 'b': None}", "{\"a\": true, \"b\": null}", "{\"a\": True, \"b\": None}", "Error"],
+      "correct": 1,
+      "explanation": "json.dumps convierte a JSON: comillas dobles, True → true y None → null."
+    },
+    {
+      "category": "stdlib", "difficulty": "medio",
+      "question": "¿Para qué sirve @functools.lru_cache?",
+      "options": [
+        "Para guardar los resultados de una función y no recalcularlos con los mismos argumentos",
+        "Para ejecutar una función en otro hilo",
+        "Para limitar cuántas veces se puede llamar a una función",
+        "Para guardar la función en disco"
+      ],
+      "correct": 0,
+      "explanation": "Es memoización: con lru_cache, un fibonacci recursivo pasa de tiempo exponencial a lineal. Los argumentos deben ser hashables."
+    },
+    {
+      "category": "stdlib", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "import itertools\nprint(list(itertools.permutations([1, 2, 3], 2))[:3])",
+      "options": ["[(1, 2), (1, 3), (2, 1)]", "[(1, 2), (1, 3), (2, 3)]", "[(1, 2), (2, 1), (1, 3)]", "[[1, 2], [1, 3], [2, 1]]"],
+      "correct": 0,
+      "explanation": "permutations sí distingue el orden, (1, 2) y (2, 1) son distintas, y las genera en orden lexicográfico. combinations daría (2, 3) en tercer lugar."
+    },
+    {
+      "category": "stdlib", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "import copy\na = [[1, 2]]\nb = copy.copy(a)\nb[0].append(3)\nprint(a)",
+      "options": ["[[1, 2]]", "[[1, 2, 3]]", "[[1, 2], [3]]", "Error"],
+      "correct": 1,
+      "explanation": "copy.copy hace una copia superficial: la lista exterior es nueva, pero la interior es la misma. copy.deepcopy copiaría también las interiores."
+    },
+
+    {
+      "category": "avanzado", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "def deco(f):\n    def envoltura():\n        return f() + 1\n    return envoltura\n\n@deco\ndef f():\n    return 1\n\nprint(f())",
+      "options": ["1", "2", "<function>", "Error"],
+      "correct": 1,
+      "explanation": "@deco equivale a f = deco(f): ahora f es envoltura, que llama a la f original y suma 1."
+    },
+    {
+      "category": "avanzado", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "a, *b, c = [1, 2, 3, 4, 5]\nprint(b)",
+      "options": ["[2, 3, 4]", "2", "(2, 3, 4)", "Error"],
+      "correct": 0,
+      "explanation": "El asterisco recoge en una lista todo lo que sobra entre a y c."
+    },
+    {
+      "category": "avanzado", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "if (n := len(\"hola\")) > 3:\n    print(n)",
+      "options": ["4", "True", "hola", "No imprime nada"],
+      "correct": 0,
+      "explanation": "El operador morsa := asigna y devuelve el valor en la misma expresión: n vale 4 y 4 > 3."
+    },
+    {
+      "category": "avanzado", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "print(sorted([\"b\", \"A\", \"c\"], key=str.lower))",
+      "options": ["['A', 'b', 'c']", "['b', 'c', 'A']", "['A', 'c', 'b']", "['a', 'b', 'c']"],
+      "correct": 0,
+      "explanation": "key=str.lower compara en minúsculas sin modificar los valores. Sin key, todas las mayúsculas van antes que las minúsculas: sorted(['b', 'C']) da ['C', 'b']."
+    },
+    {
+      "category": "avanzado", "difficulty": "medio",
+      "question": "¿Qué imprime este código?",
+      "code": "def f(x: int) -> int:\n    return x\n\nprint(f(\"hola\"))",
+      "options": ["hola", "TypeError", "0", "None"],
+      "correct": 0,
+      "explanation": "Las anotaciones de tipo no se comprueban al ejecutar. Sirven para herramientas como mypy o el editor."
+    },
+    {
+      "category": "avanzado", "difficulty": "dificil",
+      "question": "¿Qué métodos necesita una clase para usarse con with?",
+      "options": ["__enter__ y __exit__", "__open__ y __close__", "__init__ y __del__", "__with__"],
+      "correct": 0,
+      "explanation": "with llama a __enter__ al entrar (su retorno va al as) y a __exit__ al salir, incluso si hubo excepción. contextlib.contextmanager permite hacerlo con un generador."
+    },
+    {
+      "category": "avanzado", "difficulty": "dificil",
+      "question": "¿Qué imprime este código?",
+      "code": "def donde(p):\n    match p:\n        case (0, y):\n            return f\"eje Y en {y}\"\n        case (x, 0):\n            return f\"eje X en {x}\"\n        case _:\n            return \"otro\"\n\nprint(donde((3, 0)))",
+      "options": ["eje Y en 3", "eje X en 3", "otro", "Error"],
+      "correct": 1,
+      "explanation": "match prueba los patrones en orden: (0, y) no encaja porque el primer valor es 3; (x, 0) sí, con x = 3."
+    },
+    {
+      "category": "avanzado", "difficulty": "dificil",
+      "question": "¿Qué consigue definir __slots__ en una clase?",
+      "options": [
+        "Limita los atributos permitidos y ahorra memoria por instancia",
+        "Hace la clase inmutable",
+        "Permite herencia múltiple",
+        "Convierte los métodos en estáticos"
+      ],
+      "correct": 0,
+      "explanation": "Con __slots__ las instancias no tienen __dict__: asignar un atributo no declarado lanza AttributeError y cada objeto ocupa menos."
+    },
+    {
+      "category": "avanzado", "difficulty": "dificil",
+      "question": "En CPython, ¿qué es el GIL?",
+      "options": [
+        "Un bloqueo que deja ejecutar bytecode de Python a un solo hilo a la vez",
+        "Un recolector de basura",
+        "Un compilador JIT",
+        "Un gestor de paquetes"
+      ],
+      "correct": 0,
+      "explanation": "Por el GIL, los hilos no aceleran código de CPU puro (sí la E/S). Para CPU se usa multiprocessing, o la versión free-threaded opcional desde Python 3.13."
+    }
+  ]
+}
